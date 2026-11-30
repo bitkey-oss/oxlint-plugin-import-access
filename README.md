@@ -26,6 +26,9 @@ npm add -D @typescript/native@npm:typescript@^7.0.2
 
 [tsrs](https://github.com/oxc-project/tsrs) is also supported. It is used instead of `typescript` when installed.
 
+When more than one of them is installed, the first one found in the order `@typescript/native`, `tsrs`, `typescript` is used.
+Set `OXLINT_IMPORT_ACCESS_TS_BACKEND` to one of them to choose it explicitly.
+
 ### Oxlint Configuration
 
 ```ts

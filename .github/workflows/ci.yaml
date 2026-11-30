@@ -39,5 +39,17 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Test
+      - name: Test (typescript)
         run: pnpm run test
+        env:
+          OXLINT_IMPORT_ACCESS_TS_BACKEND: typescript
+
+      - name: Test (@typescript/native)
+        run: pnpm run test
+        env:
+          OXLINT_IMPORT_ACCESS_TS_BACKEND: "@typescript/native"
+
+      - name: Test (tsrs)
+        run: pnpm run test
+        env:
+          OXLINT_IMPORT_ACCESS_TS_BACKEND: tsrs

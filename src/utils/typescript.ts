@@ -13,15 +13,25 @@ const candidates = [
   { pkg: "typescript", sync: "typescript/unstable/sync", ast: "typescript/unstable/ast" },
 ];
 
+// Forces a specific backend instead of picking the first one installed.
+const forced = process.env.OXLINT_IMPORT_ACCESS_TS_BACKEND;
+
 async function load(): Promise<[string, typeof Sync, typeof Ast]> {
-  for (const [i, c] of candidates.entries()) {
+  const list = forced ? candidates.filter((c) => c.pkg === forced) : candidates;
+  if (list.length === 0) {
+    throw new Error(
+      `Unknown OXLINT_IMPORT_ACCESS_TS_BACKEND: ${forced}. Expected one of: ${candidates.map((c) => c.pkg).join(", ")}`,
+    );
+  }
+
+  for (const [i, c] of list.entries()) {
     try {
       const sync: typeof Sync = await import(c.sync);
       return [c.pkg, sync, await import(c.ast)];
     } catch (e) {
       const code = (e as { code?: string }).code;
       const notFound = code === "ERR_MODULE_NOT_FOUND" || code === "ERR_PACKAGE_PATH_NOT_EXPORTED";
-      if (!notFound || i === candidates.length - 1) {
+      if (!notFound || i === list.length - 1) {
         throw e;
       }
     }

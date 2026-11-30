@@ -40,8 +40,10 @@
   },
   "devDependencies": {
     "@types/node": "24.13.3",
+    "@typescript/native": "npm:typescript@7.0.2",
     "oxfmt": "0.59.0",
     "oxlint": "1.74.0",
+    "tsrs": "7.1.0-beta.tsrs6",
     "typescript": "7.0.2",
     "vitest": "4.1.11"
   },
