@@ -225,7 +225,8 @@ export default defineRule({
           return;
         }
 
-        const symbol = getSymbolFromNode(context, project, node.local);
+        // The symbol at `local` is the target itself, not an alias, for `export { default as X } from`.
+        const symbol = getSymbolFromNode(context, project, node.exported);
         if (symbol) {
           checkSymbol(context, packageOptions, project, node, moduleSpecifier, symbol, true);
         }
