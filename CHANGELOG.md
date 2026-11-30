@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.2.0...v1.3.0) (2026-11-30)
+
+
+### Features
+
+* prefer tsrs when installed ([#14](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/14)) ([20a8dd3](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/20a8dd3ec39f885b29074309e2fe419128857b74))
+
+
+### Bug Fixes
+
+* avoid panic on re-exporting default with export from ([#16](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/16)) ([c63fc74](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/c63fc7439067e602c334dd91d4515066924ea8f0))
+
 ## [1.2.0](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.1.2...v1.2.0) (2026-11-30)
 
 
