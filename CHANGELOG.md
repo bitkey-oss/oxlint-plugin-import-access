@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.1.2...v1.2.0) (2026-11-30)
+
+
+### Features
+
+* allow choosing the TypeScript backend explicitly and test each in CI ([#11](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/11)) ([1bc4488](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/1bc4488cd438786e6ba814b125283c407e3858be))
+* support tsrs ([#10](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/10)) ([570dd62](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/570dd62c7fbedbdde0f38da2ee6ab6e4ae306811))
+* support TypeScript 7 installed as @typescript/native ([#8](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/8)) ([0064863](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/0064863576aebbdf08bb0c13b35c64fb567d5e87))
+
 ## [1.1.2](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.1.1...v1.1.2) (2026-07-17)
 
 
