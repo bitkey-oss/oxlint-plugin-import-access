@@ -35,17 +35,17 @@
     "fix": "oxlint --fix && oxfmt"
   },
   "dependencies": {
-    "@oxlint/plugins": "1.74.0",
-    "minimatch": "10.2.5"
+    "@oxlint/plugins": "1.95.0",
+    "minimatch": "11.0.9"
   },
   "devDependencies": {
-    "@types/node": "24.13.3",
+    "@types/node": "26.6.11",
     "@typescript/native": "npm:typescript@7.0.2",
-    "oxfmt": "0.59.0",
-    "oxlint": "1.74.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
     "tsrs": "7.1.0-beta.tsrs6",
     "typescript": "7.0.2",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@typescript/native": "^7.0.2",
@@ -66,12 +66,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.13.1",
+      "version": "12.23.0",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "24.18.0",
+      "version": "26.13.1",
       "onFail": "download"
     }
   }
