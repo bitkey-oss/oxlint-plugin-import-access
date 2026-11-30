@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import { minimatch } from "minimatch";
-import { Project, Symbol } from "typescript/unstable/sync";
+import type { Project, Symbol } from "typescript/unstable/sync";
 
 import { assertNever } from "../utils/assertNever.js";
 import { concatArrays } from "../utils/concatArrays.js";

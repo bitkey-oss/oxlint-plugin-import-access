@@ -2,13 +2,14 @@ import path from "node:path";
 
 import { type Context, type ESTree, type Node as OxlintNode, defineRule } from "@oxlint/plugins";
 import { type SourceFile } from "typescript/unstable/ast";
-import { API, type Project, type Symbol } from "typescript/unstable/sync";
+import type { Project, Symbol } from "typescript/unstable/sync";
 
 import { checkSymbolImportability } from "../core/checkSymbolImportability.js";
 import createTSProjectMap from "../utils/createTSProjectMap.js";
 import type { PackageOptions } from "../utils/isInPackage.js";
 import { listTSConfigFiles } from "../utils/listTSConfigFiles.js";
 import { measure } from "../utils/timings.js";
+import { API } from "../utils/typescript.js";
 
 export type JSDocRuleOptions = {
   /**

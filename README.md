@@ -18,6 +18,12 @@ It targets Oxlint so we can get better performance.
 npm add -D oxlint-plugin-import-access
 ```
 
+TypeScript 7 is required as `typescript`. If you need to keep an older `typescript`, install TypeScript 7 as `@typescript/native` instead:
+
+```shell
+npm add -D @typescript/native@npm:typescript@^7.0.2
+```
+
 ### Oxlint Configuration
 
 ```ts
