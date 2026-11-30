@@ -1,4 +1,6 @@
-import * as ts from "typescript/unstable/ast";
+import type * as ts from "typescript/unstable/ast";
+
+import { SyntaxKind } from "./typescript.js";
 
 export type Tag = {
   name: string;
@@ -65,44 +67,44 @@ type HasJSDoc =
 function canHaveJsDoc(node: ts.Node): node is HasJSDoc {
   const kind = node.kind;
   switch (kind) {
-    case ts.SyntaxKind.Parameter:
-    case ts.SyntaxKind.CallSignature:
-    case ts.SyntaxKind.ConstructSignature:
-    case ts.SyntaxKind.MethodSignature:
-    case ts.SyntaxKind.PropertySignature:
-    case ts.SyntaxKind.ArrowFunction:
-    case ts.SyntaxKind.ParenthesizedExpression:
-    case ts.SyntaxKind.SpreadAssignment:
-    case ts.SyntaxKind.ShorthandPropertyAssignment:
-    case ts.SyntaxKind.PropertyAssignment:
-    case ts.SyntaxKind.FunctionExpression:
-    case ts.SyntaxKind.LabeledStatement:
-    case ts.SyntaxKind.ExpressionStatement:
-    case ts.SyntaxKind.VariableStatement:
-    case ts.SyntaxKind.FunctionDeclaration:
-    case ts.SyntaxKind.Constructor:
-    case ts.SyntaxKind.MethodDeclaration:
-    case ts.SyntaxKind.PropertyDeclaration:
-    case ts.SyntaxKind.GetAccessor:
-    case ts.SyntaxKind.SetAccessor:
-    case ts.SyntaxKind.ClassDeclaration:
-    case ts.SyntaxKind.ClassExpression:
-    case ts.SyntaxKind.InterfaceDeclaration:
-    case ts.SyntaxKind.TypeAliasDeclaration:
-    case ts.SyntaxKind.EnumMember:
-    case ts.SyntaxKind.EnumDeclaration:
-    case ts.SyntaxKind.ModuleDeclaration:
-    case ts.SyntaxKind.ImportEqualsDeclaration:
-    case ts.SyntaxKind.ImportDeclaration:
-    case ts.SyntaxKind.NamespaceExportDeclaration:
-    case ts.SyntaxKind.ExportAssignment:
-    case ts.SyntaxKind.IndexSignature:
-    case ts.SyntaxKind.FunctionType:
-    case ts.SyntaxKind.ConstructorType:
-    // case ts.SyntaxKind.JSDocFunctionType:
-    case ts.SyntaxKind.ExportDeclaration:
-    case ts.SyntaxKind.NamedTupleMember:
-    case ts.SyntaxKind.EndOfFile:
+    case SyntaxKind.Parameter:
+    case SyntaxKind.CallSignature:
+    case SyntaxKind.ConstructSignature:
+    case SyntaxKind.MethodSignature:
+    case SyntaxKind.PropertySignature:
+    case SyntaxKind.ArrowFunction:
+    case SyntaxKind.ParenthesizedExpression:
+    case SyntaxKind.SpreadAssignment:
+    case SyntaxKind.ShorthandPropertyAssignment:
+    case SyntaxKind.PropertyAssignment:
+    case SyntaxKind.FunctionExpression:
+    case SyntaxKind.LabeledStatement:
+    case SyntaxKind.ExpressionStatement:
+    case SyntaxKind.VariableStatement:
+    case SyntaxKind.FunctionDeclaration:
+    case SyntaxKind.Constructor:
+    case SyntaxKind.MethodDeclaration:
+    case SyntaxKind.PropertyDeclaration:
+    case SyntaxKind.GetAccessor:
+    case SyntaxKind.SetAccessor:
+    case SyntaxKind.ClassDeclaration:
+    case SyntaxKind.ClassExpression:
+    case SyntaxKind.InterfaceDeclaration:
+    case SyntaxKind.TypeAliasDeclaration:
+    case SyntaxKind.EnumMember:
+    case SyntaxKind.EnumDeclaration:
+    case SyntaxKind.ModuleDeclaration:
+    case SyntaxKind.ImportEqualsDeclaration:
+    case SyntaxKind.ImportDeclaration:
+    case SyntaxKind.NamespaceExportDeclaration:
+    case SyntaxKind.ExportAssignment:
+    case SyntaxKind.IndexSignature:
+    case SyntaxKind.FunctionType:
+    case SyntaxKind.ConstructorType:
+    // case SyntaxKind.JSDocFunctionType:
+    case SyntaxKind.ExportDeclaration:
+    case SyntaxKind.NamedTupleMember:
+    case SyntaxKind.EndOfFile:
       return true;
     default:
       return false;
@@ -118,5 +120,5 @@ function getJsDoc(node: ts.Node): ts.JSDoc[] {
 }
 
 function isJsDoc(node: ts.Node): node is ts.JSDoc {
-  return node.kind === ts.SyntaxKind.JSDoc;
+  return node.kind === SyntaxKind.JSDoc;
 }

@@ -1,3 +1,5 @@
+import type { Node } from "typescript/unstable/ast";
+
 import {
   isClassDeclaration,
   isExportAssignment,
@@ -7,9 +9,8 @@ import {
   isSourceFile,
   isTypeAliasDeclaration,
   isVariableStatement,
-  Node,
   SyntaxKind,
-} from "typescript/unstable/ast";
+} from "./typescript.js";
 
 /**
  * Go up AST nodes until it reaches an exported statement-like node.

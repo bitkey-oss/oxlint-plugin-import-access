@@ -46,7 +46,16 @@
     "vitest": "4.1.11"
   },
   "peerDependencies": {
+    "@typescript/native": "^7.0.2",
     "typescript": "^7.0.2"
+  },
+  "peerDependenciesMeta": {
+    "@typescript/native": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
   },
   "devEngines": {
     "packageManager": {
