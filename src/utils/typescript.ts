@@ -4,12 +4,12 @@ import type * as Sync from "typescript/unstable/sync";
 // TypeScript 7 may be installed as `typescript`, as `@typescript/native` (e.g. alongside TypeScript 6),
 // or replaced by tsrs (a Rust port of TypeScript 7).
 const candidates = [
+  { pkg: "tsrs", sync: "tsrs/sync", ast: "tsrs/ast" },
   {
     pkg: "@typescript/native",
     sync: "@typescript/native/unstable/sync",
     ast: "@typescript/native/unstable/ast",
   },
-  { pkg: "tsrs", sync: "tsrs/sync", ast: "tsrs/ast" },
   { pkg: "typescript", sync: "typescript/unstable/sync", ast: "typescript/unstable/ast" },
 ];
 
