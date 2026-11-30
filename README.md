@@ -24,6 +24,8 @@ TypeScript 7 is required as `typescript`. If you need to keep an older `typescri
 npm add -D @typescript/native@npm:typescript@^7.0.2
 ```
 
+[tsrs](https://github.com/oxc-project/tsrs) is also supported. It is used instead of `typescript` when installed.
+
 ### Oxlint Configuration
 
 ```ts

@@ -1,21 +1,35 @@
 import type * as Ast from "typescript/unstable/ast";
 import type * as Sync from "typescript/unstable/sync";
 
-// TypeScript 7 may be installed as `typescript` or as `@typescript/native` (e.g. alongside TypeScript 6).
-async function loadSync(): Promise<[string, typeof Sync]> {
-  try {
-    return ["@typescript/native", await import("@typescript/native/unstable/sync" as string)];
-  } catch (e) {
-    const code = (e as { code?: string }).code;
-    if (code !== "ERR_MODULE_NOT_FOUND" && code !== "ERR_PACKAGE_PATH_NOT_EXPORTED") {
-      throw e;
+// TypeScript 7 may be installed as `typescript`, as `@typescript/native` (e.g. alongside TypeScript 6),
+// or replaced by tsrs (a Rust port of TypeScript 7).
+const candidates = [
+  {
+    pkg: "@typescript/native",
+    sync: "@typescript/native/unstable/sync",
+    ast: "@typescript/native/unstable/ast",
+  },
+  { pkg: "tsrs", sync: "tsrs/sync", ast: "tsrs/ast" },
+  { pkg: "typescript", sync: "typescript/unstable/sync", ast: "typescript/unstable/ast" },
+];
+
+async function load(): Promise<[string, typeof Sync, typeof Ast]> {
+  for (const [i, c] of candidates.entries()) {
+    try {
+      const sync: typeof Sync = await import(c.sync);
+      return [c.pkg, sync, await import(c.ast)];
+    } catch (e) {
+      const code = (e as { code?: string }).code;
+      const notFound = code === "ERR_MODULE_NOT_FOUND" || code === "ERR_PACKAGE_PATH_NOT_EXPORTED";
+      if (!notFound || i === candidates.length - 1) {
+        throw e;
+      }
     }
-    return ["typescript", await import("typescript/unstable/sync")];
   }
+  throw new Error("unreachable");
 }
 
-const [pkg, sync] = await loadSync();
-const ast: typeof Ast = await import(`${pkg}/unstable/ast`);
+const [pkg, sync, ast] = await load();
 
 export const { API } = sync;
 export const {
@@ -29,3 +43,21 @@ export const {
   isTypeAliasDeclaration,
   isVariableStatement,
 } = ast;
+
+type UpdateSnapshotParams = Parameters<Sync.API["updateSnapshot"]>[0];
+
+/**
+ * tsrs splits TypeScript 7's `updateSnapshot(params)` into `createSnapshot(params)` and `updateSnapshot(base, params)`.
+ */
+export function updateSnapshot(
+  api: Sync.API,
+  params: UpdateSnapshotParams,
+  base: Sync.Snapshot | undefined,
+): Sync.Snapshot {
+  if (pkg !== "tsrs") {
+    return api.updateSnapshot(params);
+  }
+
+  const tsrs = api as any;
+  return base ? tsrs.updateSnapshot(base, params) : tsrs.createSnapshot(params);
+}
