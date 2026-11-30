@@ -47,10 +47,14 @@
   },
   "peerDependencies": {
     "@typescript/native": "^7.0.2",
+    "tsrs": "^7.1.0-beta",
     "typescript": "^7.0.2"
   },
   "peerDependenciesMeta": {
     "@typescript/native": {
+      "optional": true
+    },
+    "tsrs": {
       "optional": true
     },
     "typescript": {
