@@ -26,6 +26,33 @@ describe("reexports", () => {
       ]
     `);
   });
+  it("Cannot re-export a package-private default or renamed export", async () => {
+    const result = await tester.lintFile("src/reexport5/index.ts");
+    expect(result).toMatchInlineSnapshot(`
+      Array [
+        Object {
+          "column": 10,
+          "endColumn": 24,
+          "endLine": 1,
+          "line": 1,
+          "message": "Cannot re-export a package-private export 'default'",
+          "messageId": "package:reexport",
+          "ruleId": "import-access/jsdoc",
+          "severity": 2,
+        },
+        Object {
+          "column": 10,
+          "endColumn": 27,
+          "endLine": 2,
+          "line": 2,
+          "message": "Cannot re-export a package-private export 'bar'",
+          "messageId": "package:reexport",
+          "ruleId": "import-access/jsdoc",
+          "severity": 2,
+        },
+      ]
+    `);
+  });
   it("Can import a re-exported value (export from)", async () => {
     const result = await tester.lintFile("src/reexport/useBar.ts");
     expect(result).toEqual([]);
