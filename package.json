@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@oxlint/plugins": "1.95.0",
-    "minimatch": "11.0.9"
+    "minimatch": "11.0.10"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
