@@ -69,11 +69,14 @@ export default defineConfig({
 
 ## Performance
 
-Tested this plugin in a large project with ~7,300 files and ~1,000,000 LOC, on MacBook Pro with M3 Pro chip.
+Tested this plugin in a large project with ~6,800 files and ~1,300,000 LOC, on MacBook Pro with M3 Pro chip.
+The Oxlint times are the mean of 10 runs with only `import-access/jsdoc` enabled. The ESLint time is from an earlier measurement of the same project.
 
-| ESLint + uhyo/eslint-plugin-import-access | Oxlint + oxlint-plugin-import-access | Δ                   |
-| ----------------------------------------- | ------------------------------------ | ------------------- |
-| 35.69 sec                                 | **5.65 sec**                         | **6.31x** (-84.16%) |
+| Linter                                                  | Time         | Δ                   |
+| ------------------------------------------------------- | ------------ | ------------------- |
+| ESLint + uhyo/eslint-plugin-import-access               | 35.69 sec    | -                   |
+| Oxlint + oxlint-plugin-import-access (TypeScript 7.1.2) | 7.58 sec     | 4.71x (-78.76%)     |
+| Oxlint + oxlint-plugin-import-access (tsrs 7.1.0)       | **6.86 sec** | **5.20x** (-80.78%) |
 
 ## Limitation
 
