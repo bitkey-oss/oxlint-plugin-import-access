@@ -3,9 +3,6 @@
 > [!NOTE]
 > This is not an officially supported product of Bitkey, Inc.
 
-> [!WARNING]
-> This plugin uses the **unstable** API in TypeScript 7.
-
 Port of [uhyo/eslint-plugin-import-access](https://github.com/uhyo/eslint-plugin-import-access) for Oxlint powered by TypeScript 7 (typescript-go).
 
 It uses the TypeScript 7 API directly instead of the typescript-eslint API.
