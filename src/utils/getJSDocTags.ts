@@ -1,4 +1,4 @@
-import type * as ts from "typescript/unstable/ast";
+import type * as ts from "typescript/ast";
 
 import { SyntaxKind } from "./typescript.js";
 

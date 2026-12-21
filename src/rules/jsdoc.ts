@@ -1,15 +1,15 @@
 import path from "node:path";
 
 import { type Context, type ESTree, type Node as OxlintNode, defineRule } from "@oxlint/plugins";
-import { type SourceFile } from "typescript/unstable/ast";
-import type { Project, Snapshot, Symbol } from "typescript/unstable/sync";
+import { type SourceFile } from "typescript/ast";
+import type { Project, Snapshot, Symbol } from "typescript/sync";
 
 import { checkSymbolImportability } from "../core/checkSymbolImportability.js";
 import createTSProjectMap from "../utils/createTSProjectMap.js";
 import type { PackageOptions } from "../utils/isInPackage.js";
 import { listTSConfigFiles } from "../utils/listTSConfigFiles.js";
 import { measure } from "../utils/timings.js";
-import { API, updateSnapshot } from "../utils/typescript.js";
+import { API } from "../utils/typescript.js";
 
 export type JSDocRuleOptions = {
   /**
@@ -138,16 +138,14 @@ export default defineRule({
           ? ruleOptions.projects.map((p) => path.resolve(process.cwd(), p))
           : listTSConfigFiles(process.cwd());
 
-        snapshot = measure("updateSnapshot", () =>
-          updateSnapshot(api, { openProjects: tsconfigs }, undefined),
-        );
+        snapshot = measure("createSnapshot", () => api.createSnapshot({ openProjects: tsconfigs }));
 
         projectMap = createTSProjectMap(snapshot, tsconfigs);
       }
 
       // Update the snapshot here so the TypeScript compiler will invalidate the updated file.
       if (isLSP) {
-        snapshot = updateSnapshot(api, { fileChanges: { changed: [context.filename] } }, snapshot);
+        snapshot = snapshot!.update({ fileNotifications: { changed: [context.filename] } });
 
         projectMap = createTSProjectMap(snapshot, projectMap.tsconfigs);
       }
@@ -179,6 +177,12 @@ export default defineRule({
             project!.program.getSourceFile(context.filename),
           ))
         ) {
+          project = undefined;
+          return;
+        }
+
+        // Inferred projects have no tsconfig to resolve patterns against.
+        if (!project.configFileName) {
           project = undefined;
           return;
         }

@@ -3,9 +3,6 @@
 > [!NOTE]
 > This is not an officially supported product of Bitkey, Inc.
 
-> [!WARNING]
-> This plugin uses the **unstable** API in TypeScript 7.
-
 Port of [uhyo/eslint-plugin-import-access](https://github.com/uhyo/eslint-plugin-import-access) for Oxlint powered by TypeScript 7 (typescript-go).
 
 It uses the TypeScript 7 API directly instead of the typescript-eslint API.
@@ -18,10 +15,10 @@ It targets Oxlint so we can get better performance.
 npm add -D oxlint-plugin-import-access
 ```
 
-TypeScript 7 is required as `typescript`. If you need to keep an older `typescript`, install TypeScript 7 as `@typescript/native` instead:
+TypeScript 7.1 or later is required as `typescript`. If you need to keep an older `typescript`, install TypeScript 7.1 or later as `@typescript/native` instead:
 
 ```shell
-npm add -D @typescript/native@npm:typescript@^7.0.2
+npm add -D @typescript/native@npm:typescript@^7.1.0
 ```
 
 [tsrs](https://github.com/oxc-project/tsrs) is also supported. It is used instead of `typescript` when installed.
@@ -72,11 +69,15 @@ export default defineConfig({
 
 ## Performance
 
-Tested this plugin in a large project with ~7,300 files and ~1,000,000 LOC, on MacBook Pro with M3 Pro chip.
+Tested this plugin in a large project with ~6,800 files and ~1,300,000 LOC, on MacBook Pro with M3 Pro chip.
+Each time is the mean of 10 runs with only `import-access/jsdoc` enabled and every other rule disabled.
+ESLint was run with typescript-eslint 8.76.0 and TypeScript 6.0.3.
 
-| ESLint + uhyo/eslint-plugin-import-access | Oxlint + oxlint-plugin-import-access | Δ                   |
-| ----------------------------------------- | ------------------------------------ | ------------------- |
-| 35.69 sec                                 | **5.65 sec**                         | **6.31x** (-84.16%) |
+| Linter                                                  | Time         | Δ                   |
+| ------------------------------------------------------- | ------------ | ------------------- |
+| ESLint + uhyo/eslint-plugin-import-access               | 25.70 sec    | -                   |
+| Oxlint + oxlint-plugin-import-access (TypeScript 7.1.2) | 7.06 sec     | 3.64x (-72.53%)     |
+| Oxlint + oxlint-plugin-import-access (tsrs 7.1.0)       | **5.73 sec** | **4.49x** (-77.70%) |
 
 ## Limitation
 
