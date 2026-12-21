@@ -1,5 +1,5 @@
 type TimingKey =
-  | "updateSnapshot"
+  | "createSnapshot"
   | "getProjectForFile"
   | "getSourceFile"
   | "getSymbolAtPosition"

@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import type { Project, Snapshot } from "typescript/unstable/sync";
+import type { Project, Snapshot } from "typescript/sync";
 
 interface TSProjectMap {
   tsconfigs: string[];

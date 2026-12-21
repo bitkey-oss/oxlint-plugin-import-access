@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import { minimatch } from "minimatch";
-import type { Project, Symbol } from "typescript/unstable/sync";
+import type { Project, Symbol } from "typescript/sync";
 
 import { assertNever } from "../utils/assertNever.js";
 import { concatArrays } from "../utils/concatArrays.js";
@@ -46,7 +46,7 @@ export function checkSymbolImportability(
     for (const pattern of packageOptions.excludeSourcePatterns) {
       // Check actual file path
       // Get relative path from the project root
-      const projectPath = path.dirname(project.configFileName);
+      const projectPath = path.dirname(project.configFileName!);
       const relativePath = path.relative(projectPath, exporterFilename);
 
       // Check if the file path matches the pattern

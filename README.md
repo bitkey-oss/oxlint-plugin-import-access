@@ -18,10 +18,10 @@ It targets Oxlint so we can get better performance.
 npm add -D oxlint-plugin-import-access
 ```
 
-TypeScript 7 is required as `typescript`. If you need to keep an older `typescript`, install TypeScript 7 as `@typescript/native` instead:
+TypeScript 7.1 or later is required as `typescript`. If you need to keep an older `typescript`, install TypeScript 7.1 or later as `@typescript/native` instead:
 
 ```shell
-npm add -D @typescript/native@npm:typescript@^7.0.2
+npm add -D @typescript/native@npm:typescript@^7.1.0
 ```
 
 [tsrs](https://github.com/oxc-project/tsrs) is also supported. It is used instead of `typescript` when installed.
