@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.3.0...v2.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* support TypeScript 7.1 and drop TypeScript 7.0 ([#18](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/18))
+
+### Features
+
+* support TypeScript 7.1 and drop TypeScript 7.0 ([#18](https://github.com/bitkey-oss/oxlint-plugin-import-access/issues/18)) ([18077ee](https://github.com/bitkey-oss/oxlint-plugin-import-access/commit/18077eed84fe4ee0d588a1a5f3bf811d9de00810))
+
 ## [1.3.0](https://github.com/bitkey-oss/oxlint-plugin-import-access/compare/v1.2.0...v1.3.0) (2026-11-30)
 
 
